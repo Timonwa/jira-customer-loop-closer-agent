@@ -1,0 +1,17 @@
+# Paste this at api.slack.com/apps > Create New App > From a manifest.
+# Replace the request URL with your Trigger.dev slack endpoint's webhook URL.
+display_information:
+  name: Patchwren Loop Closer
+  description: Asks account owners to approve updates to customers who asked for a feature.
+features:
+  bot_user:
+    display_name: Loop Closer
+    always_online: true
+oauth_config:
+  scopes:
+    bot:
+      - chat:write
+settings:
+  interactivity:
+    is_enabled: true
+    request_url: https://your-trigger-dev-slack-endpoint-url
