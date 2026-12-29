@@ -4,6 +4,13 @@ Customers ask for features in support emails, sales calls and live chat. The tea
 
 It's the example project for a Trigger.dev post on building a customer loop closer agent with Jira webhooks. Patchwren, the changelog tool in the demo data, is invented.
 
+## Branches
+
+| Branch    | What's in it                                                                                                                                                                 |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `starter` | The project without the agent: Patchwren's seeded customers and feature requests, the Jira, Slack and Resend clients, the demo issue script and the Slack app manifest. The Trigger.dev guide starts here. |
+| `main`    | The finished project, with the Trigger.dev webhooks, the loop closer agent and the Slack approvals.                                                                          |
+
 ## How it works
 
 1. An engineer moves a Jira issue to Done. Jira sends `jira:issue_updated` to a Trigger.dev webhook task ([`src/trigger/issue-done.ts`](src/trigger/issue-done.ts)), which checks the status changed and starts one run for the issue.
@@ -95,7 +102,7 @@ The agent runs once per issue. To run it again, create a new issue.
 
 ## Tested with
 
-Node.js 26.14, pnpm 11.1.1, `@trigger.dev/sdk` 4.9.10, `@trigger.dev/slack` 4.9.10, `ai` 7.1.19, `@ai-sdk/google` 4.0.149 with `gemini-3.8-flash` and `resend` 6.51.2. Not yet run end to end.
+Node.js 26.14, pnpm 11.1.1, `@trigger.dev/sdk` 4.9.10, `@trigger.dev/slack` 4.9.10, `ai` 7.1.19, `@ai-sdk/google` 4.0.149 with `gemini-3.8-flash` and `resend` 6.51.2. Last run end to end on 2026-12-29, in the Trigger.dev dev environment: three updates approved in Slack and sent, one request skipped, and the Jira comment.
 
 ## License
 
