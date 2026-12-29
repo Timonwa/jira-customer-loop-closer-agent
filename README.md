@@ -4,6 +4,15 @@ Customers ask for features in support emails, sales calls and live chat. The tea
 
 It's the example project for a Trigger.dev post on building a customer loop closer agent with Jira webhooks. Patchwren, the changelog tool in the demo data, is invented.
 
+**You're on the `starter` branch.** It has everything except the agent. Follow the Trigger.dev guide to add it, or check out `main` for the finished project.
+
+## Branches
+
+| Branch    | What's in it                                                                                                                                                                 |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `starter` | The project without the agent: Patchwren's seeded customers and feature requests, the Jira, Slack and Resend clients, the demo issue script and the Slack app manifest. The Trigger.dev guide starts here. |
+| `main`    | The finished project, with the Trigger.dev webhooks, the loop closer agent and the Slack approvals.                                                                          |
+
 ## How it works
 
 1. An engineer moves a Jira issue to Done. Jira sends `jira:issue_updated` to a Trigger.dev webhook task ([`src/trigger/issue-done.ts`](src/trigger/issue-done.ts)), which checks the status changed and starts one run for the issue.
@@ -14,7 +23,7 @@ It's the example project for a Trigger.dev post on building a customer loop clos
 
 ## Quickstart
 
-You need Node.js 26 (see [`.nvmrc`](.nvmrc)), pnpm, and free accounts with [Trigger.dev](https://trigger.dev), [Jira Cloud](https://www.atlassian.com/software/jira/free), [Slack](https://slack.com), [Resend](https://resend.com) and [Google AI Studio](https://aistudio.google.com) (for a Gemini API key). No domain of your own is needed: Resend sends from `onboarding@resend.dev` to the email address on your Resend account, which plays every customer.
+You need Node.js 26 (see [`.nvmrc`](.nvmrc)), pnpm, a free [Jira Cloud](https://www.atlassian.com/software/jira/free) site and a [Resend](https://resend.com) account.
 
 1. Install dependencies:
 
@@ -22,39 +31,19 @@ You need Node.js 26 (see [`.nvmrc`](.nvmrc)), pnpm, and free accounts with [Trig
    pnpm install
    ```
 
-2. Copy the environment file and fill it in (see the table below):
+2. Copy the environment file and fill in the Jira and Resend values (see the table below):
 
    ```bash
    cp .env.example .env
    ```
 
-3. In [`trigger.config.ts`](trigger.config.ts), replace the `project` value with your own Trigger.dev project ref. It starts with `proj_` and is in your project's settings.
-
-4. Start the Trigger.dev dev server, and keep it running until the owners have answered: in dev, the waiting runs live in that process.
-
-   ```bash
-   pnpm dev
-   ```
-
-5. Connect Jira to the webhook:
-   1. In the Trigger.dev dashboard, open **Webhooks**, select the `jira` endpoint, copy its webhook URL, then choose **Generate secret** and copy the secret.
-   2. In Jira, as an admin, open **Settings** > **System** > **WebHooks** and choose **Create a WebHook**. Paste the URL and the secret, and under **Issue** select **updated**.
-
-6. Create the Slack app:
-   1. In the Trigger.dev dashboard, copy the `slack` endpoint's webhook URL.
-   2. At [api.slack.com/apps](https://api.slack.com/apps), choose **Create New App** > **From a manifest**, pick your workspace and paste [`slack-app-manifest.yml`](slack-app-manifest.yml), with the endpoint's URL as the request URL.
-   3. Copy the app's **Signing Secret** from **Basic Information** and paste it into **Set signing secret** on the Trigger.dev endpoint.
-   4. Install the app to your workspace, copy the **Bot User OAuth Token** into `SLACK_BOT_TOKEN`, and invite the app to your approvals channel with `/invite @Loop Closer`.
-
-7. Create the demo issue, then move it to Done in Jira:
+3. Check that Jira is connected by creating the demo issue:
 
    ```bash
    pnpm create-issue
    ```
 
-   The drafts appear in your Slack channel. Approve one and its email arrives at your Resend account's address; skip another. When every draft is answered, the agent comments on the issue.
-
-The agent runs once per issue. To run it again, create a new issue.
+The Trigger.dev guide adds the rest: the webhooks, the agent, and the Slack approvals.
 
 ## Environment variables
 
@@ -85,13 +74,11 @@ The agent runs once per issue. To run it again, create a new issue.
 
 ## Scripts
 
-| Script              | What it does                                                    |
-| ------------------- | --------------------------------------------------------------- |
-| `pnpm dev`          | Starts the Trigger.dev dev server                               |
-| `pnpm run deploy`   | Deploys the tasks to Trigger.dev                                |
-| `pnpm create-issue` | Creates the demo issue in your Jira project                     |
-| `pnpm typecheck`    | Type-checks the project                                         |
-| `pnpm test`         | Runs the tests for reading and writing Jira's rich text format  |
+| Script              | What it does                                                   |
+| ------------------- | -------------------------------------------------------------- |
+| `pnpm create-issue` | Creates the demo issue in your Jira project                    |
+| `pnpm typecheck`    | Type-checks the project                                        |
+| `pnpm test`         | Runs the tests for reading and writing Jira's rich text format |
 
 ## Tested with
 

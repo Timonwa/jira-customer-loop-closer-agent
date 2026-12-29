@@ -4,25 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "trigger dev",
-    "deploy": "trigger deploy",
     "create-issue": "node --env-file=.env scripts/create-issue.ts",
     "typecheck": "tsc --noEmit",
     "test": "node --test"
   },
   "packageManager": "pnpm@11.1.1",
   "dependencies": {
-    "@ai-sdk/google": "4.0.149",
-    "@ai-sdk/otel": "1.0.210",
-    "@trigger.dev/sdk": "4.9.10",
-    "@trigger.dev/slack": "4.9.10",
-    "ai": "7.1.19",
-    "resend": "6.51.2",
-    "zod": "4.6.7"
+    "resend": "6.51.2"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "trigger.dev": "4.9.10",
     "typescript": "^7.1.2"
   }
 }
