@@ -65,10 +65,10 @@ export const askOwner = schemaTask({
     }
 
     const { error } = await resend.emails.send({
-      from: `${customer.owner} at Patchwren <${process.env.RESEND_FROM_ADDRESS || "onboarding@resend.dev"}>`,
+      from: process.env.RESEND_FROM || "Patchwren <onboarding@resend.dev>",
       // Without a domain of your own, Resend only sends to your account's address, so in the demo
       // every customer's email goes there.
-      to: process.env.DEMO_CUSTOMER_EMAIL || customer.contact.email,
+      to: process.env.TEST_CUSTOMER_EMAIL || customer.contact.email,
       subject,
       text: body,
     });

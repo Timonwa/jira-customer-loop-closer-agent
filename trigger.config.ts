@@ -2,7 +2,7 @@ import { defineConfig } from "@trigger.dev/sdk";
 
 export default defineConfig({
   // Your project ref, from the Trigger.dev dashboard's project settings.
-  project: "proj_your_project_ref",
+  project: "proj_unghfbfkghvnrfyvekea",
   dirs: ["./src/trigger"],
   // Counts compute time only: while a run waits for an owner's click, the clock is stopped.
   maxDuration: 300,

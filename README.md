@@ -68,8 +68,8 @@ The agent runs once per issue. To run it again, create a new issue.
 | `SLACK_CHANNEL_ID`             | In Slack, open the channel's details. The ID is at the bottom and starts with `C`.                                   |
 | `SLACK_OWNER_USER_ID`          | Optional. Your Slack member ID (your profile > **Copy member ID**), so the approvals tag you.                        |
 | `RESEND_API_KEY`               | Resend → **API keys**                                                                                                |
-| `DEMO_CUSTOMER_EMAIL`          | The email address on your Resend account. Without a domain of your own, Resend sends only to that address.           |
-| `RESEND_FROM_ADDRESS`          | Optional. Defaults to `onboarding@resend.dev`. Change it once you've verified a domain in Resend.                    |
+| `TEST_CUSTOMER_EMAIL`          | The email address on your Resend account. Without a domain of your own, Resend sends only to that address.           |
+| `RESEND_FROM`                  | Optional. Defaults to `Patchwren <onboarding@resend.dev>`. Change it once you've verified a domain in Resend.        |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | Google AI Studio → **Get API key**                                                                                   |
 | `GEMINI_MODEL`                 | Optional. Defaults to `gemini-3.8-flash`.                                                                            |
 
